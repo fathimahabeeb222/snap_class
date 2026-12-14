@@ -16,6 +16,12 @@ def check_teacher_exists(username):
     return len(response.data) > 0 
 
 
+def check_subject_code_exists(subject_code):
+    # Returns True when this subject code is already used by another subject
+    response = supabase.table("subjects").select("subject_code").eq("subject_code", subject_code).execute()
+    return len(response.data) > 0
+
+
 
 def create_teacher(username, password, name):
 
